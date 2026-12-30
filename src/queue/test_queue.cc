@@ -61,7 +61,7 @@ TEST(QueueTest, Swap) {
   EXPECT_EQ(q2.size(), 3);
   EXPECT_EQ(q2.front(), 1);
 }
-/*
+
 TEST(S21QueueInsertManyTest, InsertMany1) {
   S21::queue<int> my_queue;
   my_queue.insert_many_back(1, 2, 3);
@@ -93,7 +93,7 @@ TEST(S21QueueInsertManyTest, InsertMany3) {
   EXPECT_EQ(my_queue.front(), 100);
   EXPECT_EQ(my_queue.back(), 200);
 }
-*/
+
 int main(int argc, char** argv) {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

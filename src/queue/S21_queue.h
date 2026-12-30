@@ -102,6 +102,19 @@ class queue {
     tail = other.tail;
     other.tail = tmp;
   }
+
+  template <typename... Args>
+  void insert_many_back(Args&&... args) {
+    value_type arr[] = {args...};
+    size_t count = sizeof(arr) / sizeof(value_type);
+    int i = 0;
+    if (empty()) {
+      create_node(arr[i++]);
+    }
+    for (; i < count; i++) {
+      create_node(arr[i]);
+    }
+  }
 };
 
 }  // namespace S21
