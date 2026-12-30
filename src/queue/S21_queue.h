@@ -18,9 +18,9 @@ class queue {
   Node<T>* tail;
 
   void create_node(value_type value) {
-    Node<T> tmp = new Node<T>;
-    tmp.data = value;
-    tmp.Next = nullptr;
+    Node<T>* tmp = new Node<T>;
+    tmp->data = value;
+    tmp->Next = nullptr;
     if (head == nullptr) {
       head = tmp;
       tail = nullptr;
@@ -28,19 +28,20 @@ class queue {
     if (tail != nullptr) {
       tail->Next = tmp;
     }
-    tmp.Prev = tail;
+    tmp->Prev = tail;
     tail = tmp;
   }
 
  public:
   queue() : head(nullptr), tail(nullptr) {}
-  queue(std::initializer_list<value_type> const& items) {
+  queue(std::initializer_list<value_type> const& items)
+      : head(nullptr), tail(nullptr) {
     size_t count = 0;
     for (auto item : items) {
       create_node(item);
     }
   }
-  queue(const queue& q) {
+  queue(const queue& q) : head(nullptr), tail(nullptr) {
     Node<T>* tmp = q.head;
     while (tmp != nullptr) {
       create_node(tmp->data);
@@ -48,23 +49,34 @@ class queue {
     }
   }
   queue(queue&& q) {
-    tail=q.tail;
-    head=q.head;
+    tail = q.tail;
+    head = q.head;
   }
-  ~queue() {}
+  ~queue() {
+    Node<T>* tmp = head;
+    while (tmp != nullptr) {
+      tmp = tmp->Next;
+      delete head;
+      head = tmp;
+    }
+  }
   queue& operator=(const queue& q) {
     if (q == *this) {
       return *this;
     }
   }
   queue& operator=(queue&& q) {
-
+    if (tail == q.tail && head == q.head) return *this;
+    tail = q.tail;
+    head = q.head;
+    return *this;
   }
 
-  const_reference front() {}
-  const_reference back() {}
+  const_reference front() const { return head->data; }
+  const_reference back() const { return tail->data; }
 
   bool empty() { return head == nullptr; }
+
   size_type size() {
     size_type count = 0;
     Node<T>* tmp = head;
@@ -72,11 +84,24 @@ class queue {
       count++;
       tmp = tmp->Next;
     }
+    return count;
   }
 
-  void push(const_reference value) {}
-  void pop() {}
-  void swap(queue& other) {}
+  void push(const_reference value) { create_node(value); }
+  void pop() {
+    Node<T>* tmp = head->Next;
+    if (tmp != nullptr) tmp->Prev = nullptr;
+    delete head;
+    head = tmp;
+  }
+  void swap(queue& other) {
+    Node<T>* tmp = head;
+    head = other.head;
+    other.head = tmp;
+    tmp = tail;
+    tail = other.tail;
+    other.tail = tmp;
+  }
 };
 
 }  // namespace S21
